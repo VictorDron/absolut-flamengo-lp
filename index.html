@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flamengo Season Package 2026</title>
+  <style>
+    :root {
+      --bg: #08090c;
+      --bg-soft: #12151d;
+      --card: rgba(255,255,255,0.06);
+      --line: rgba(255,255,255,0.1);
+      --text: #f5f7fb;
+      --muted: #b8becb;
+      --red: #d90429;
+      --red-2: #ef233c;
+      --gold: #f5c451;
+      --shadow: 0 22px 60px rgba(0,0,0,.35);
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top right, rgba(217,4,41,.18), transparent 24%),
+        radial-gradient(circle at left, rgba(239,35,60,.13), transparent 20%),
+        linear-gradient(180deg, #08090c 0%, #0b0d12 45%, #090a0f 100%);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1160px, calc(100% - 32px)); margin: 0 auto; }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(16px);
+      background: rgba(8,9,12,.62);
+      border-bottom: 1px solid rgba(255,255,255,.05);
+    }
+
+    .nav-inner {
+      min-height: 76px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+      letter-spacing: .4px;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--red), var(--red-2), var(--gold));
+      color: #fff;
+      box-shadow: var(--shadow);
+      font-weight: 900;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 22px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: .25s ease;
+    }
+
+    .btn-primary {
+      color: white;
+      background: linear-gradient(135deg, var(--red), var(--red-2));
+      box-shadow: 0 18px 40px rgba(217,4,41,.28);
+    }
+
+    .btn-secondary {
+      color: var(--text);
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.08);
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .hero {
+      padding: 72px 0 44px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr .92fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      padding: 8px 14px;
+      border-radius: 999px;
+      color: var(--gold);
+      background: rgba(245,196,81,.08);
+      border: 1px solid rgba(245,196,81,.16);
+      margin-bottom: 18px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 5vw, 5.2rem);
+      line-height: .95;
+      letter-spacing: -.05em;
+      margin-bottom: 18px;
+      max-width: 11ch;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: clamp(1rem, 1.7vw, 1.14rem);
+      max-width: 60ch;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .badge {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.06);
+      color: #d9dfeb;
+      font-size: 13px;
+    }
+
+    .glass {
+      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.035));
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+    }
+
+    .offer-card {
+      padding: 24px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .offer-card::before {
+      content: "";
+      position: absolute;
+      inset: auto -40px -40px auto;
+      width: 180px;
+      height: 180px;
+      background: radial-gradient(circle, rgba(217,4,41,.26), transparent 60%);
+      filter: blur(12px);
+    }
+
+    .offer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .offer-price {
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      line-height: 1;
+      margin: 12px 0 10px;
+      letter-spacing: -.05em;
+    }
+
+    .offer-price small {
+      font-size: 1rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .location {
+      color: #dce3ef;
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+
+    .date {
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .features {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .features div {
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.06);
+      color: #dce3ef;
+    }
+
+    .section {
+      padding: 88px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 42px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.9rem, 3vw, 3.2rem);
+      letter-spacing: -.04em;
+      margin-bottom: 12px;
+    }
+
+    .section-head p { color: var(--muted); }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .card { padding: 26px; }
+
+    .icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 16px;
+      font-size: 22px;
+      background: linear-gradient(135deg, rgba(217,4,41,.18), rgba(245,196,81,.18));
+    }
+
+    .card h3 { margin-bottom: 10px; }
+    .card p, .card li { color: var(--muted); }
+
+    .list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .list li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .list li::before {
+      content: "•";
+      color: var(--gold);
+      font-size: 1.2rem;
+      line-height: 1;
+      margin-top: 2px;
+    }
+
+    .quote {
+      padding: 18px;
+      border-left: 3px solid var(--gold);
+      background: rgba(255,255,255,.03);
+      border-radius: 16px;
+      color: #dce3ef;
+      margin-top: 18px;
+    }
+
+    .faq {
+      max-width: 860px;
+      margin: 0 auto;
+      display: grid;
+      gap: 14px;
+    }
+
+    .faq-item {
+      padding: 22px;
+      cursor: pointer;
+    }
+
+    .faq-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .faq-item p {
+      color: var(--muted);
+      max-height: 0;
+      overflow: hidden;
+      margin-top: 0;
+      transition: max-height .28s ease, margin-top .28s ease;
+    }
+
+    .faq-item.active p {
+      max-height: 160px;
+      margin-top: 12px;
+    }
+
+    .cta {
+      text-align: center;
+      padding: 40px;
+    }
+
+    .cta p {
+      color: var(--muted);
+      max-width: 680px;
+      margin: 12px auto 22px;
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      padding: 28px 0 44px;
+      font-size: 14px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .grid-3,
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .nav-links a:not(.btn) { display: none; }
+    }
+
+    @media (max-width: 640px) {
+      h1 { max-width: 100%; }
+      .hero-actions, .hero-badges { flex-direction: column; align-items: stretch; }
+      .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">F</span>
+        <span>Flamengo Experience</span>
+      </a>
+      <div class="nav-links">
+        <a href="#beneficios">Benefícios</a>
+        <a href="#detalhes">Detalhes</a>
+        <a href="#faq">FAQ</a>
+        <a href="#cta" class="btn btn-primary">Quero esse pacote</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="reveal show">
+          <span class="eyebrow">Produto escolhido com base na relevância no cenário BR</span>
+          <h1>Viva a temporada do Flamengo no Maracanã em grande estilo.</h1>
+          <p class="lead">
+            Uma landing page simples e comercial para um produto de alta relevância: pacote premium da temporada do Flamengo em 2026, com apelo emocional, exclusividade e experiência completa.
+          </p>
+          <div class="hero-actions">
+            <a href="#cta" class="btn btn-primary">Reservar interesse</a>
+            <a href="#beneficios" class="btn btn-secondary">Ver benefícios</a>
+          </div>
+          <div class="hero-badges">
+            <span class="badge">Maracanã 2026</span>
+            <span class="badge">Pacote premium</span>
+            <span class="badge">Experiência oficial</span>
+          </div>
+        </div>
+
+        <div class="offer-card glass reveal">
+          <div class="offer-top">
+            <span>Flamengo Season Package</span>
+            <span>2026</span>
+          </div>
+          <div class="location">Estádio Maracanã, Rio de Janeiro</div>
+          <div class="date">Temporada Flamengo, Maracanã 2026</div>
+          <div class="offer-price">R$ 14.000 <small>por pessoa</small></div>
+          <p style="color: var(--muted); margin-bottom: 18px;">ou 10x de R$ 1.400 sem juros</p>
+          <div class="features">
+            <div>✅ Acesso a jogos selecionados da temporada</div>
+            <div>✅ Experiência premium para torcedor de alto ticket</div>
+            <div>✅ Produto ideal para público apaixonado por futebol</div>
+          </div>
+          <button class="btn btn-primary" id="heroButton">Receber detalhes</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="beneficios" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Por que esse produto faz sentido no cenário brasileiro?</h2>
+          <p>
+            Flamengo é uma das maiores forças de público do país. O Maracanã é símbolo nacional. E um pacote de temporada premium conversa com paixão, exclusividade e status.
+          </p>
+        </div>
+        <div class="grid-3">
+          <article class="card glass reveal">
+            <div class="icon">🔥</div>
+            <h3>Força da marca Flamengo</h3>
+            <p>É um dos clubes com maior torcida, engajamento e tração comercial do Brasil.</p>
+          </article>
+          <article class="card glass reveal">
+            <div class="icon">🏟️</div>
+            <h3>Apelo do Maracanã</h3>
+            <p>O estádio sozinho já adiciona valor emocional, simbólico e turístico à experiência.</p>
+          </article>
+          <article class="card glass reveal">
+            <div class="icon">💳</div>
+            <h3>Produto de ticket premium</h3>
+            <p>Não é ingresso comum: é experiência, conveniência e posicionamento para público de maior valor.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="detalhes" class="section">
+      <div class="container grid-2">
+        <div class="card glass reveal">
+          <h3>O que uma LP boa precisa vender aqui</h3>
+          <p>
+            Mais do que o jogo em si, a página deve vender a sensação de acesso especial à temporada. A copy precisa reforçar exclusividade, emoção e comodidade.
+          </p>
+          <ul class="list">
+            <li>Posicionamento premium e emocional</li>
+            <li>Clareza do produto e do ticket</li>
+            <li>Chamadas fortes para captação de interesse</li>
+            <li>Boa leitura visual para público futebol + lifestyle</li>
+          </ul>
+        </div>
+        <div class="card glass reveal">
+          <h3>Quem compraria</h3>
+          <p>
+            Torcedor com alto envolvimento com o clube, perfil premium, interesse em hospitalidade esportiva e desejo de viver a temporada de forma diferenciada.
+          </p>
+          <div class="quote" id="quoteBox">
+            “Não é só assistir ao Flamengo. É transformar a temporada em experiência.”
+          </div>
+          <div style="margin-top:18px; display:flex; gap:12px; flex-wrap:wrap;">
+            <button class="btn btn-primary" id="changeQuote">Trocar insight</button>
+            <button class="btn btn-secondary" id="alertBtn">Ver observação</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Perguntas frequentes</h2>
+          <p>Uma LP simples, mas já com a estrutura comercial certa.</p>
+        </div>
+        <div class="faq">
+          <div class="faq-item glass reveal active">
+            <div class="faq-top">
+              <strong>Esse é um ingresso individual?</strong>
+              <span>+</span>
+            </div>
+            <p>Não. A proposta aqui gira em torno de um pacote de temporada com valor agregado e apelo premium.</p>
+          </div>
+          <div class="faq-item glass reveal">
+            <div class="faq-top">
+              <strong>O foco da página é venda imediata?</strong>
+              <span>+</span>
+            </div>
+            <p>Pode ser venda direta ou captação de leads qualificados, dependendo da estratégia comercial.</p>
+          </div>
+          <div class="faq-item glass reveal">
+            <div class="faq-top">
+              <strong>Essa LP pode ser adaptada depois?</strong>
+              <span>+</span>
+            </div>
+            <p>Sim. Ela foi construída em um único arquivo e pode ser facilmente ajustada para outro produto esportivo.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cta" class="section">
+      <div class="container">
+        <div class="cta glass reveal">
+          <h2>Quer transformar esse produto em captação real?</h2>
+          <p>
+            Essa LP foi criada como prova de conceito simples em HTML, CSS e JS. Ela já pode servir como base para uma oferta mais agressiva, com formulário, WhatsApp e automação.
+          </p>
+          <button class="btn btn-primary" id="finalBtn">Quero a versão final</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">Landing page single-file inspirada em produto esportivo relevante do cenário BR.</div>
+  </footer>
+
+  <script>
+    const quoteBox = document.getElementById('quoteBox');
+    const changeQuote = document.getElementById('changeQuote');
+    const alertBtn = document.getElementById('alertBtn');
+    const heroButton = document.getElementById('heroButton');
+    const finalBtn = document.getElementById('finalBtn');
+
+    const quotes = [
+      '“Não é só assistir ao Flamengo. É transformar a temporada em experiência.”',
+      '“Produto premium de futebol vende emoção, status e conveniência juntos.”',
+      '“A força aqui está na combinação clube + estádio + exclusividade.”'
+    ];
+
+    let quoteIndex = 0;
+    changeQuote.addEventListener('click', () => {
+      quoteIndex = (quoteIndex + 1) % quotes.length;
+      quoteBox.textContent = quotes[quoteIndex];
+    });
+
+    alertBtn.addEventListener('click', () => {
+      alert('Escolhi esse produto porque ele tem forte apelo comercial no Brasil: Flamengo, Maracanã e ticket premium numa mesma oferta.');
+    });
+
+    heroButton.addEventListener('click', () => {
+      alert('Fluxo de interesse iniciado. Aqui você poderia conectar um formulário ou CTA para WhatsApp.');
+    });
+
+    finalBtn.addEventListener('click', () => {
+      alert('Próximo passo: adicionar formulário, prova social, CTA real e automação comercial.');
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('show');
+      });
+    }, { threshold: 0.14 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    document.querySelectorAll('.faq-item').forEach(item => {
+      item.addEventListener('click', () => item.classList.toggle('active'));
+    });
+  </script>
+</body>
+</html>
